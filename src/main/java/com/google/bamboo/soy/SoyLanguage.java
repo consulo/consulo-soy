@@ -18,6 +18,7 @@ import consulo.html.language.HtmlFileType;
 import consulo.language.Language;
 import consulo.language.file.LanguageFileType;
 import consulo.localize.LocalizeValue;
+import consulo.soy.localize.SoyLocalize;
 import jakarta.annotation.Nonnull;
 
 public class SoyLanguage extends Language {
@@ -34,6 +35,6 @@ public class SoyLanguage extends Language {
     @Nonnull
     @Override
     public LocalizeValue getDisplayName() {
-        return LocalizeValue.localizeTODO("Closure Template");
+        return SoyLocalize.languageDisplayName();
     }
 }
