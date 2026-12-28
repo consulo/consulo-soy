@@ -16,14 +16,12 @@ package com.google.bamboo.soy.format;
 
 import com.google.bamboo.soy.SoyLanguage;
 import consulo.annotation.component.ExtensionImpl;
-import consulo.html.language.HTMLLanguage;
 import consulo.language.Language;
 import consulo.language.codeStyle.CommonCodeStyleSettings;
 import consulo.language.codeStyle.setting.IndentOptionsEditor;
 import consulo.language.codeStyle.setting.LanguageCodeStyleSettingsProvider;
 import consulo.language.codeStyle.ui.setting.SmartIndentOptionsEditor;
 import consulo.util.io.StreamUtil;
-import consulo.xml.application.options.XmlLanguageCodeStyleSettingsProvider;
 
 import jakarta.annotation.Nonnull;
 import java.io.IOException;
@@ -49,7 +47,9 @@ public class SoyLanguageCodeStyleSettingsProvider extends LanguageCodeStyleSetti
 
   @Override
   public CommonCodeStyleSettings getDefaultCommonSettings() {
-    return XmlLanguageCodeStyleSettingsProvider.getDefaultCommonSettings(HTMLLanguage.INSTANCE);
+    CommonCodeStyleSettings settings = new CommonCodeStyleSettings(SoyLanguage.INSTANCE);
+    settings.initIndentOptions();
+    return settings;
   }
 
   @Override
